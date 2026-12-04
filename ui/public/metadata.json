@@ -1,8 +1,8 @@
 {
   "name": "Obsidian LiveSync",
   "description": {
-    "en": "CouchDB server for the Self-hosted LiveSync plugin of Obsidian.",
-    "de": "CouchDB-Server für das Obsidian-Plugin Self-hosted LiveSync."
+    "en": "Sync server for Obsidian (Self-hosted LiveSync), ready for the plugin: separate accounts with their own database per person or vault, optionally created automatically from an AD group, credentials in the UI, HTTPS with Let's Encrypt and NS8 backup.",
+    "de": "Synchronisationsserver für Obsidian (Self-hosted LiveSync), fertig für das Plugin eingerichtet: eigene Konten mit eigener Datenbank je Person oder Vault, optional automatisch aus einer AD-Gruppe, Zugangsdaten in der Oberfläche, HTTPS mit Let's Encrypt und NS8-Backup."
   },
   "categories": [
     "collaboration"
