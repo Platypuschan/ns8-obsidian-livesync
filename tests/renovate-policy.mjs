@@ -70,6 +70,22 @@ for (const updateType of ['patch', 'minor', 'major']) {
   assert.notEqual(carbon.automerge, true);
 }
 console.log('PASS Carbon 10 compatibility ceiling; updates remain manual');
+{
+  const manager = managers.find(m => JSON.stringify(m).includes('@yarnpkg/cli-dist'));
+  assert.ok(manager, 'missing dev-image Yarn manager');
+  const file = 'ui/Containerfile';
+  const result = await extractPackageFile(await fs.readFile(file, 'utf8'), file, manager);
+  const pin = JSON.parse(await fs.readFile('ui/package.json', 'utf8')).packageManager.split('@')[1];
+  assert.ok(result.deps.some(d => d.depName === 'yarn' && d.packageName === '@yarnpkg/cli-dist' && d.datasource === 'npm' && d.currentValue === pin), JSON.stringify(result));
+  for (const input of [
+    { manager: 'npm', packageFile: 'ui/package.json', depName: 'yarn', depType: 'packageManager' },
+    { manager: 'custom.regex', packageFile: file, depName: 'yarn', packageName: '@yarnpkg/cli-dist', datasource: 'npm' },
+  ]) {
+    const r = await rule({ ...input, updateType: 'minor' });
+    assert.equal(r.groupName, 'UI dependencies (non-major)', 'both Yarn pins must land in one branch');
+  }
+}
+console.log('PASS Yarn pins in package.json and ui/Containerfile update in one group');
 assert.equal(await runtimeAutomerge('patch'), true);
 assert.notEqual(await runtimeAutomerge('minor'), true);
 assert.notEqual(await runtimeAutomerge('major'), true);
