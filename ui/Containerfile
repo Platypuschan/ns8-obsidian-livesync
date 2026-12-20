@@ -1,4 +1,4 @@
-FROM node:24.22.3-bookworm
+FROM node:24.24.0-bookworm
 # Devcontainer is built before package.json is mounted: provide interactive yarn.
 RUN npm install --global --force @yarnpkg/cli-dist@4.19.0
 WORKDIR /app
