@@ -9,6 +9,15 @@
   "customManagers": [
     {
       "customType": "regex",
+      "description": "The dev/CI toolchain image installs the Yarn that package.json pins; update both together (tests/test_ui_build.py requires them to match)",
+      "managerFilePatterns": ["/^ui/Containerfile$/"],
+      "matchStrings": ["@yarnpkg/cli-dist@(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+)"],
+      "depNameTemplate": "yarn",
+      "packageNameTemplate": "@yarnpkg/cli-dist",
+      "datasourceTemplate": "npm"
+    },
+    {
+      "customType": "regex",
       "managerFilePatterns": ["/^build-images\\.sh$/"],
       "matchStrings": ["COUCHDB_TAG=\"(?<currentValue>[^\"@]+)(?:@(?<currentDigest>sha256:[a-fA-F0-9]{64}))?\""],
       "depNameTemplate": "couchdb",
@@ -69,6 +78,13 @@
     },
     {
       "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "UI dependencies (non-major)",
+      "groupSlug": "ui-dependencies-non-major"
+    },
+    {
+      "description": "Yarn is pinned in ui/package.json (packageManager) and ui/Containerfile: one branch, otherwise the toolchain test fails",
+      "matchDepNames": ["yarn"],
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
       "groupName": "UI dependencies (non-major)",
       "groupSlug": "ui-dependencies-non-major"
