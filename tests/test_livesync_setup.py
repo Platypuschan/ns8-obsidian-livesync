@@ -519,6 +519,8 @@ class ServerSettingsTest(unittest.TestCase):
             ("cors", "credentials"): "true",
             ("cors", "origins"): "app://obsidian.md,capacitor://localhost,http://localhost",
             ("couchdb", "single_node"): "true",
+            ("chttpd_auth_lockout", "mode"): "warn",
+            ("replicator", "valid_endpoint_protocols"): "none",
         }
         for (section, key), value in expected.items():
             self.assertEqual(parser.get(section, key), value, f"[{section}] {key}")
