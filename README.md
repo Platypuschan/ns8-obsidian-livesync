@@ -136,6 +136,14 @@ read by CouchDB on its first start; changing `couchdb.env` later has no
 effect. Change it in Fauxton instead and update `couchdb.env` to match, so
 that the module can still manage the accounts.
 
+Two settings go beyond the plugin's own provisioning: the CouchDB lock-out is
+set to `warn` (behind Traefik every client has the node's address, so the
+lock-out would let anyone lock out any user name, including the module's
+administrator; use Guardian for brute-force protection) and server-side
+replication is disabled (`valid_endpoint_protocols = none`; the plugin
+replicates from the client, and `POST /_replicate` would let a sync account
+make the server contact internal addresses).
+
 Settings changed in Fauxton are written to the `couchdb-etc` volume and take
 precedence over `livesync.ini`.
 

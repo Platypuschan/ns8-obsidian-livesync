@@ -160,6 +160,8 @@ CouchDB has the LiveSync server settings
     ...    cors/credentials    "true"
     ...    cors/origins    "app://obsidian.md,capacitor://localhost,http://localhost"
     ...    cluster/n    "1"
+    ...    chttpd_auth_lockout/mode    "warn"
+    ...    replicator/valid_endpoint_protocols    "none"
         ${output} =    Execute Command    curl -fsS --max-time 5 -u '${admin}' http://127.0.0.1:${web_port}/_node/_local/_config/${key}
         Should Be Equal    ${output}    ${value}    ${key}
     END
