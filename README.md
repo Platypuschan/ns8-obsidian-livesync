@@ -29,7 +29,7 @@ What the module adds on top of a plain CouchDB container:
 Install a fixed version, so that the Software Center offers later updates:
 
 ```
-add-module ghcr.io/platypuschan/obsidian-livesync:0.1.0 1
+add-module ghcr.io/platypuschan/obsidian-livesync:0.4.11 1
 ```
 
 The output of the command returns the instance name, for example

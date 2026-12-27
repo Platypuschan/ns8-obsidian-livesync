@@ -56,6 +56,11 @@ class FakeHandler(http.server.BaseHTTPRequestHandler):
         path = urllib.parse.unquote(self.path)
         server.requests.append((self.command, path, body))
 
+        if self.command == "POST" and path == "/_session":
+            user = server.users.get((body or {}).get("name"))
+            ok = user is not None and user.get("password") == body.get("password")
+            return self.reply(200 if ok else 401, {"ok": ok})
+
         expected = "Basic " + base64.b64encode(
             f"{server.admin[0]}:{server.admin[1]}".encode()
         ).decode()
@@ -103,7 +108,7 @@ class FakeHandler(http.server.BaseHTTPRequestHandler):
             return self.reply(200, {"ok": True})
         return self.reply(400, {"error": "unexpected"})
 
-    do_GET = do_PUT = do_DELETE = handle_any
+    do_GET = do_PUT = do_DELETE = do_POST = handle_any
 
 
 def account(username, password, database):
@@ -150,6 +155,19 @@ class ProvisioningTest(unittest.TestCase):
             r for r in self.server.requests if r[0] == "PUT" and r[1].endswith("/_security")
         ]
         self.assertEqual(len(security_writes), 1, "unchanged security must not be rewritten")
+
+    def test_unchanged_password_is_not_saved_again(self):
+        livesync_setup.provision(self.client, [account("livesync", "pw1", "obsidiannotes")])
+        self.server.requests.clear()
+        livesync_setup.provision(self.client, [account("livesync", "pw1", "obsidiannotes")])
+        user_writes = [r for r in self.server.requests if r[0] == "PUT" and "/_users/" in r[1]]
+        self.assertEqual(user_writes, [])
+
+    def test_changed_password_is_saved(self):
+        livesync_setup.provision(self.client, [account("livesync", "pw1", "obsidiannotes")])
+        self.server.users["livesync"]["password"] = "changed-in-fauxton"
+        livesync_setup.provision(self.client, [account("livesync", "pw1", "obsidiannotes")])
+        self.assertEqual(self.server.users["livesync"]["password"], "pw1")
 
     def test_accounts_only_reach_their_own_database(self):
         livesync_setup.provision(
