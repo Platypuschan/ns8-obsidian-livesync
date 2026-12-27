@@ -75,6 +75,11 @@ Admin auth
     ${admin} =    Execute Command    runagent -m ${module_id} sh -c '. ./couchdb.env && printf %s "$COUCHDB_USER:$COUCHDB_PASSWORD"'
     RETURN    ${admin}
 
+Clone accepts the account
+    [Arguments]    ${port}    ${auth}
+    ${output}    ${rc} =    Execute Command    curl -sS --max-time 10 -o /dev/null -w '\%{http_code}' -u '${auth}' http://127.0.0.1:${port}/notes-anna    return_rc=True
+    Should Be Equal    ${output}    200
+
 *** Test Cases ***
 Provision a Samba AD domain
     ${output}    ${rc} =    Execute Command    timeout ${TASK_TIMEOUT} add-module ${SAMBA_IMAGE} 1
@@ -183,6 +188,20 @@ A locked account can be deleted with its database
     ${admin} =    Admin auth
     ${status} =    CouchDB status    GET    /notes-bert_b    ${admin}
     Should Be Equal    ${status}    404
+
+A clone keeps accounts, credentials and the AD settings
+    ${anna} =    Get account    anna
+    ${output} =    Run task    cluster    clone-module    {"module":"${module_id}","node":1,"replace":false}
+    ${clone_id} =    Evaluate    json.loads(r'''${output}''')['module_id']    modules=json
+    Set Suite Variable    ${clone_id}
+    ${config} =    Run task    module/${clone_id}    get-configuration
+    &{clone_config} =    Evaluate    json.loads(r'''${config}''')    modules=json
+    Should Be True    ${clone_config['ad_enabled']}
+    Should Be Equal    ${clone_config['ad_group']}    ${GROUP}
+    ${clone_anna} =    Evaluate    next(item for item in $clone_config['accounts'] if item['username'] == 'anna')
+    Should Be Equal    ${clone_anna['password']}    ${anna['password']}
+    ${clone_port} =    Execute Command    runagent -m ${clone_id} printenv TCP_PORT
+    Wait Until Keyword Succeeds    60s    3s    Clone accepts the account    ${clone_port}    anna:${anna['password']}
 
 Turning AD sync off keeps the accounts working
     ${anna} =    Get account    anna
