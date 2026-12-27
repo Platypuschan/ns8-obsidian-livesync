@@ -77,7 +77,7 @@ Admin auth
 
 Clone accepts the account
     [Arguments]    ${port}    ${auth}
-    ${output}    ${rc} =    Execute Command    curl -sS --max-time 10 -o /dev/null -w '\\%{http_code}' -u '${auth}' http://127.0.0.1:${port}/notes-anna    return_rc=True
+    ${output}    ${rc} =    Execute Command    curl -sS --max-time 10 -o /dev/null -w '\%{http_code}' -u '${auth}' http://127.0.0.1:${port}/notes-anna    return_rc=True
     Should Be Equal    ${output}    200
 
 *** Test Cases ***
