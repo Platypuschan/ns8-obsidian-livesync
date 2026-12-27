@@ -224,18 +224,14 @@ class CouchDB:
         self.authorization = f"Basic {token}"
         self.opener = opener or urllib.request.urlopen
 
-    def request(self, method, path, body=None):
+    def request(self, method, path, body=None, authorize=True):
         """Return (status, decoded JSON body or None). Never raises on HTTP errors."""
         data = None if body is None else json.dumps(body).encode()
+        headers = {"Accept": "application/json", "Content-Type": "application/json"}
+        if authorize:
+            headers["Authorization"] = self.authorization
         request = urllib.request.Request(
-            self.base_url + path,
-            data=data,
-            method=method,
-            headers={
-                "Authorization": self.authorization,
-                "Accept": "application/json",
-                "Content-Type": "application/json",
-            },
+            self.base_url + path, data=data, method=method, headers=headers
         )
         try:
             with self.opener(request, timeout=30) as response:
@@ -268,9 +264,21 @@ def wait_until_up(client, timeout=180, interval=2, clock=time.monotonic, sleep=t
         sleep(interval)
 
 
+def password_works(client, user, password):
+    """True if user can log in with this password (the stored hash matches)."""
+    status, _ = client.request(
+        "POST", "/_session", {"name": user, "password": password}, authorize=False
+    )
+    return status == 200
+
+
 def ensure_user(client, user, password):
     path = "/_users/" + quote("org.couchdb.user:" + user)
     status, existing = client.request("GET", path)
+    # Saving a password makes CouchDB hash it again, which is slow with many
+    # accounts; leave a user whose password already matches alone.
+    if status == 200 and password and password_works(client, user, password):
+        return
     document = {"name": user, "password": password, "roles": [], "type": "user"}
     if status == 200:
         document["_rev"] = existing["_rev"]
