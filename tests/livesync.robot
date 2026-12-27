@@ -173,6 +173,15 @@ CORS preflight from the Obsidian apps through Traefik
         Should Match Regexp    ${headers}    (?im)^access-control-allow-credentials: true\\r?$
     END
 
+Security headers and session cookie attributes through Traefik
+    ${headers} =    Execute Command    curl -sS --max-time 10 --resolve ${HOST}:80:127.0.0.1 -o /dev/null -D - 'http://${HOST}/_utils/'
+    Should Match Regexp    ${headers}    (?im)^strict-transport-security: max-age=31536000\\r?$
+    Should Match Regexp    ${headers}    (?im)^content-security-policy: frame-ancestors 'none'\\r?$
+    Should Match Regexp    ${headers}    (?im)^x-content-type-options: nosniff\\r?$
+    ${user}    ${password} =    Evaluate    '${sync_auth}'.split(':', 1)
+    ${cookie} =    Execute Command    curl -sS --max-time 10 --resolve ${HOST}:80:127.0.0.1 -o /dev/null -D - -X POST -d 'name=${user}&password=${password}' 'http://${HOST}/_session' | grep -i '^set-cookie:' | sed 's/AuthSession=[^;]*/AuthSession=x/'
+    Should Match Regexp    ${cookie}    (?i)SameSite=Lax
+
 LiveSync account works on its database through Traefik
     ${status} =    Route    PUT    /${DATABASE}/ci-${SCENARIO}    -u '${sync_auth}'    -H 'Content-Type: application/json'    -d '{"note":"via-traefik"}'
     Should Be Equal    ${status}    201

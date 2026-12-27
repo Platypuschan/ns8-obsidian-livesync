@@ -144,6 +144,13 @@ replication is disabled (`valid_endpoint_protocols = none`; the plugin
 replicates from the client, and `POST /_replicate` would let a sync account
 make the server contact internal addresses).
 
+The session cookie carries `SameSite=Lax` (`same_site = lax`; CouchDB has no
+setting for the `Secure` attribute). Traefik adds `Strict-Transport-Security`,
+`Content-Security-Policy: frame-ancestors 'none'`, `X-Content-Type-Options`
+and `Referrer-Policy` to every response, so Fauxton can't be framed by other
+sites. CouchDB itself has no memory limit in `couchdb.service`; a fixed limit
+would make large vaults fail during compaction, so it is left to the node.
+
 Settings changed in Fauxton are written to the `couchdb-etc` volume and take
 precedence over `livesync.ini`.
 

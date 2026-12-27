@@ -44,7 +44,16 @@ response = agent.tasks.run(
         'url':  'http://127.0.0.1:' + os.environ["TCP_PORT"],
         'host': host,
         'http2https': h2hs,
-        'lets_encrypt': le
+        'lets_encrypt': le,
+        # CouchDB cannot set these itself (Fauxton is served on /_utils/).
+        'headers': {
+            'response': {
+                'Strict-Transport-Security': 'max-age=31536000',
+                'Content-Security-Policy': "frame-ancestors 'none'",
+                'X-Content-Type-Options': 'nosniff',
+                'Referrer-Policy': 'no-referrer',
+            },
+        },
     },
 )
 

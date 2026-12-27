@@ -539,6 +539,7 @@ class ServerSettingsTest(unittest.TestCase):
             ("couchdb", "single_node"): "true",
             ("chttpd_auth_lockout", "mode"): "warn",
             ("replicator", "valid_endpoint_protocols"): "none",
+            ("chttpd_auth", "same_site"): "lax",
         }
         for (section, key), value in expected.items():
             self.assertEqual(parser.get(section, key), value, f"[{section}] {key}")
