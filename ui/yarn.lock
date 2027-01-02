@@ -238,41 +238,41 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@intlify/core-base@npm:11.6.0":
-  version: 11.6.0
-  resolution: "@intlify/core-base@npm:11.6.0"
+"@intlify/core-base@npm:11.7.4":
+  version: 11.7.4
+  resolution: "@intlify/core-base@npm:11.7.4"
   dependencies:
-    "@intlify/devtools-types": "npm:11.6.0"
-    "@intlify/message-compiler": "npm:11.6.0"
-    "@intlify/shared": "npm:11.6.0"
-  checksum: 10c0/04a3e5ebe33b6a99ef9035d93f894111d050ba498a32d406d38fe0847d1c7285548aed10bd3144bcc2f2b4b0c26e07f69cfc12ecf8a1ab38c10c6ca16dea596e
+    "@intlify/devtools-types": "npm:11.7.4"
+    "@intlify/message-compiler": "npm:11.7.4"
+    "@intlify/shared": "npm:11.7.4"
+  checksum: 10c0/43ad6e7ff58a1aea529050a41db43bc85ea432535d878ebf0fbb75611b757707b7e6f4557bf9914d3f2257a42f43223e5327a370bf8b79ac299c73be26a98745
   languageName: node
   linkType: hard
 
-"@intlify/devtools-types@npm:11.6.0":
-  version: 11.6.0
-  resolution: "@intlify/devtools-types@npm:11.6.0"
+"@intlify/devtools-types@npm:11.7.4":
+  version: 11.7.4
+  resolution: "@intlify/devtools-types@npm:11.7.4"
   dependencies:
-    "@intlify/core-base": "npm:11.6.0"
-    "@intlify/shared": "npm:11.6.0"
-  checksum: 10c0/370d2fbf3f1207280e2d519edd598ecabc5509435cefe7db1255907c2362ae37b2091bccb7784f883e1c2aa88eefa81b10a629f487c4dae01e2004c7c29e2aaf
+    "@intlify/core-base": "npm:11.7.4"
+    "@intlify/shared": "npm:11.7.4"
+  checksum: 10c0/7a306ee96530ca898c146ba1fb32f6d14ea5cd0fe2d3c261050dc9731e143aab14628b07a8a3fef23b5cf3b14cbe4db0dd5350068f3569feff636d3cb0944b67
   languageName: node
   linkType: hard
 
-"@intlify/message-compiler@npm:11.6.0":
-  version: 11.6.0
-  resolution: "@intlify/message-compiler@npm:11.6.0"
+"@intlify/message-compiler@npm:11.7.4":
+  version: 11.7.4
+  resolution: "@intlify/message-compiler@npm:11.7.4"
   dependencies:
-    "@intlify/shared": "npm:11.6.0"
+    "@intlify/shared": "npm:11.7.4"
     source-map-js: "npm:^1.2.2"
-  checksum: 10c0/361cde59dcb898b9c5f642877da1dd7295ab4750677a47e5523b543f719791f5ddf9da884c6afc93e253fa6b5e2f1f07c84474de9c64c6fd3f53a4114fa25e43
+  checksum: 10c0/16bd3dcbcde9bca1df770dda19e14ae6e624288aea92d9a6303c08b0533bbdc033b213441c6bad45da95debf9f836a0ed370589aaa4e50260600fc18369bc543
   languageName: node
   linkType: hard
 
-"@intlify/shared@npm:11.6.0":
-  version: 11.6.0
-  resolution: "@intlify/shared@npm:11.6.0"
-  checksum: 10c0/c0e7235af22fcfa0699029d88f3c9e1812786d17bc37a35f62936e7f50fbc0dd1e5a1f3429fe1718b698bec681b2f10ae150a946c3026c4abacafb7711bc480f
+"@intlify/shared@npm:11.7.4":
+  version: 11.7.4
+  resolution: "@intlify/shared@npm:11.7.4"
+  checksum: 10c0/c354d7d8734c5f6cdb29a1e5d95c6bc83e2a74f0ba16d51664fdaba33b54ad1e6290bec2ec1d3e9656b0438722dceaa45ed6300a052c0bcdd6e5fbca7368ff98
   languageName: node
   linkType: hard
 
@@ -665,6 +665,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@vue/compiler-core@npm:3.5.49":
+  version: 3.5.49
+  resolution: "@vue/compiler-core@npm:3.5.49"
+  dependencies:
+    "@babel/parser": "npm:^7.29.12"
+    "@vue/shared": "npm:3.5.49"
+    entities: "npm:^7.0.1"
+    estree-walker: "npm:^2.0.2"
+    source-map-js: "npm:^1.3.0"
+  checksum: 10c0/ca1f2ee2cb37b431aee0ff457ba84e0f22aab723c0d2001ca482a1f64daf55b435d476217b9c738282a5f0ab4c8c16fdb4e5ce3f33fc2119a04f566b493f57fe
+  languageName: node
+  linkType: hard
+
 "@vue/compiler-dom@npm:3.5.48":
   version: 3.5.48
   resolution: "@vue/compiler-dom@npm:3.5.48"
@@ -675,7 +688,34 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vue/compiler-sfc@npm:3.5.48, @vue/compiler-sfc@npm:^3.2.37":
+"@vue/compiler-dom@npm:3.5.49":
+  version: 3.5.49
+  resolution: "@vue/compiler-dom@npm:3.5.49"
+  dependencies:
+    "@vue/compiler-core": "npm:3.5.49"
+    "@vue/shared": "npm:3.5.49"
+  checksum: 10c0/8be74a35f54cde33c2ed427b4d3fae28721a158fbc339e718914ef54dea68d66d6111e4bcd98962ba9545aee291ff2bc5b25d96c051209a19beda232af6b4ac2
+  languageName: node
+  linkType: hard
+
+"@vue/compiler-sfc@npm:3.5.49":
+  version: 3.5.49
+  resolution: "@vue/compiler-sfc@npm:3.5.49"
+  dependencies:
+    "@babel/parser": "npm:^7.29.12"
+    "@vue/compiler-core": "npm:3.5.49"
+    "@vue/compiler-dom": "npm:3.5.49"
+    "@vue/compiler-ssr": "npm:3.5.49"
+    "@vue/shared": "npm:3.5.49"
+    estree-walker: "npm:^2.0.2"
+    magic-string: "npm:^0.30.21"
+    postcss: "npm:^8.5.32"
+    source-map-js: "npm:^1.3.0"
+  checksum: 10c0/f1567bb796bd1b05873a6ae0c970210fb9f00bb5ffaa1695d0bcea12a2afcba9381013fbcfd2058625c779ed042a9261f07ed9fc9c0523a274e22f53de1b44b4
+  languageName: node
+  linkType: hard
+
+"@vue/compiler-sfc@npm:^3.2.37":
   version: 3.5.48
   resolution: "@vue/compiler-sfc@npm:3.5.48"
   dependencies:
@@ -699,6 +739,16 @@ __metadata:
     "@vue/compiler-dom": "npm:3.5.48"
     "@vue/shared": "npm:3.5.48"
   checksum: 10c0/638b44bfc752e0bd55498ad54cfa67b5e486b18a32401cc691f8c6bc6425a5d6a6373f6418de1e51aaf9ead50574eda9e6ff37a2730d06d37dba325baad11e40
+  languageName: node
+  linkType: hard
+
+"@vue/compiler-ssr@npm:3.5.49":
+  version: 3.5.49
+  resolution: "@vue/compiler-ssr@npm:3.5.49"
+  dependencies:
+    "@vue/compiler-dom": "npm:3.5.49"
+    "@vue/shared": "npm:3.5.49"
+  checksum: 10c0/b8fc2751481f81569d9ebbcb9394877a82922253518b035b997d21b987f771b3c58d5bbfbf00f2935a95476d705b25c1430b1d74afb329f1925c26b883cd79e4
   languageName: node
   linkType: hard
 
@@ -750,45 +800,45 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vue/reactivity@npm:3.5.48":
-  version: 3.5.48
-  resolution: "@vue/reactivity@npm:3.5.48"
+"@vue/reactivity@npm:3.5.49":
+  version: 3.5.49
+  resolution: "@vue/reactivity@npm:3.5.49"
   dependencies:
-    "@vue/shared": "npm:3.5.48"
-  checksum: 10c0/de5a2f513461e734f1388c162ad4191bc6f85485654b091d6a35b5fb8545e14f509a147c8aba65d246d1b6595b16caa8b5ccdd7eb7c172052b0792f638fea9e0
+    "@vue/shared": "npm:3.5.49"
+  checksum: 10c0/05a0a6875082e9d7e228de715b47b8427a0bf4c0f977c78ea8e4d9ea6fa9599876210fe895e6614a2a3880e1b17b46a07e7b59f922ad76fb5e7b35400b210314
   languageName: node
   linkType: hard
 
-"@vue/runtime-core@npm:3.5.48":
-  version: 3.5.48
-  resolution: "@vue/runtime-core@npm:3.5.48"
+"@vue/runtime-core@npm:3.5.49":
+  version: 3.5.49
+  resolution: "@vue/runtime-core@npm:3.5.49"
   dependencies:
-    "@vue/reactivity": "npm:3.5.48"
-    "@vue/shared": "npm:3.5.48"
-  checksum: 10c0/b3aeb6382a82c9497808f63a13736eb7868ba74aa12f35fbc7602d2f8096fb0f11167af1244109093798cfd5ce748d12d4a2c1d58e0859768a7888598da2dd75
+    "@vue/reactivity": "npm:3.5.49"
+    "@vue/shared": "npm:3.5.49"
+  checksum: 10c0/20a3bb738cb002936e5a95a73fdbbe4673e458740c33babc9e9bf50d93b283312685f62b59a54dcb2eb6f6d8cc2c9d14ad630fb94e5df4c41ff9e0f6bc19b9c8
   languageName: node
   linkType: hard
 
-"@vue/runtime-dom@npm:3.5.48":
-  version: 3.5.48
-  resolution: "@vue/runtime-dom@npm:3.5.48"
+"@vue/runtime-dom@npm:3.5.49":
+  version: 3.5.49
+  resolution: "@vue/runtime-dom@npm:3.5.49"
   dependencies:
-    "@vue/reactivity": "npm:3.5.48"
-    "@vue/runtime-core": "npm:3.5.48"
-    "@vue/shared": "npm:3.5.48"
+    "@vue/reactivity": "npm:3.5.49"
+    "@vue/runtime-core": "npm:3.5.49"
+    "@vue/shared": "npm:3.5.49"
     csstype: "npm:^3.2.4"
-  checksum: 10c0/f1ac588811c28f6a0988dd538e64151a730277c85b7035839f454f1f6191df716b3655a07d72f75c59d25716ec491b839c61a5af0379ebc7541ec1b856e7757f
+  checksum: 10c0/9b51fe2d9d8360d4f01df37064eb5e01822e63d1e66a60bed7093a8c2d89f4d43222085e4d5b24851531395e7a28a2fa553646338f4ca989d0d4a499a2f81fe3
   languageName: node
   linkType: hard
 
-"@vue/server-renderer@npm:3.5.48":
-  version: 3.5.48
-  resolution: "@vue/server-renderer@npm:3.5.48"
+"@vue/server-renderer@npm:3.5.49":
+  version: 3.5.49
+  resolution: "@vue/server-renderer@npm:3.5.49"
   dependencies:
-    "@vue/compiler-ssr": "npm:3.5.48"
-    "@vue/runtime-dom": "npm:3.5.48"
-    "@vue/shared": "npm:3.5.48"
-  checksum: 10c0/e8e64c18bc677b94aa83876f68481c3589eb0a88a95015b1f55418e858345492c3900fb0f4ba3c9e8dd835373769a7962f8acfa60c8969b441cdcbd5509bfa14
+    "@vue/compiler-ssr": "npm:3.5.49"
+    "@vue/runtime-dom": "npm:3.5.49"
+    "@vue/shared": "npm:3.5.49"
+  checksum: 10c0/3826d94ee73d5765504e3add4de086d9db38ef365ca4c3c8e79353b18fda0fc6f575753036f83483756c0267058fe9298b2fc3610920437040d88aa03b0e8924
   languageName: node
   linkType: hard
 
@@ -796,6 +846,13 @@ __metadata:
   version: 3.5.48
   resolution: "@vue/shared@npm:3.5.48"
   checksum: 10c0/4558e5851c4425a4bf7dc8274166c92295f699965979cca1691242778c3e696197d49d24b7e615c7beeda0e36b345014bc8eb9ca3616fb0222013f7f0c140d2f
+  languageName: node
+  linkType: hard
+
+"@vue/shared@npm:3.5.49":
+  version: 3.5.49
+  resolution: "@vue/shared@npm:3.5.49"
+  checksum: 10c0/b854f85e4871484ec31dfcdfb8d52f464bf5112f4ce34298bc407f4df7cad92d981899c882cc70e7a5ed06c29fcad2af13628d7b122df7c3919913a13d6aaff1
   languageName: node
   linkType: hard
 
@@ -1147,13 +1204,13 @@ __metadata:
   linkType: hard
 
 "eslint-config-prettier@npm:^10.0.1, eslint-config-prettier@npm:^10.1.8":
-  version: 10.2.0
-  resolution: "eslint-config-prettier@npm:10.2.0"
+  version: 10.3.0
+  resolution: "eslint-config-prettier@npm:10.3.0"
   peerDependencies:
     eslint: ">=7.0.0"
   bin:
     eslint-config-prettier: bin/cli.js
-  checksum: 10c0/5b440e6e639e9df10e766696091a2427f665b533ec1d44702c4a3ef8b19d633a82a0e313689fab65893b7d172559435d38f55f39a457d6ddb0bc28516d0b530f
+  checksum: 10c0/383522b401686fec0246e7b63e3b218fe38c5a90ce0aeab6fc9de0088e810d78f99a68099826f87e931c0651f90f79e33cbafba45f949a855fefad7b571f6e8a
   languageName: node
   linkType: hard
 
@@ -2505,16 +2562,16 @@ __metadata:
   linkType: hard
 
 "vue-i18n@npm:^11.4.18":
-  version: 11.6.0
-  resolution: "vue-i18n@npm:11.6.0"
+  version: 11.7.4
+  resolution: "vue-i18n@npm:11.7.4"
   dependencies:
-    "@intlify/core-base": "npm:11.6.0"
-    "@intlify/devtools-types": "npm:11.6.0"
-    "@intlify/shared": "npm:11.6.0"
+    "@intlify/core-base": "npm:11.7.4"
+    "@intlify/devtools-types": "npm:11.7.4"
+    "@intlify/shared": "npm:11.7.4"
     "@vue/devtools-api": "npm:^6.5.0"
   peerDependencies:
     vue: ^3.0.0
-  checksum: 10c0/3572d154f92003591265d2bcd15024f2062399cbf93cdacb0a1f31ba703f42ffcc88438074a22d186c1ddd7606b5af26baf24a831ffc4beb28d923e6d1a91640
+  checksum: 10c0/d2a088fcf935e80531082c2e410854a824f975157fe851bf557dda7b039fce9e7e13f1d1a536ffa3374c1744592833b0cd504138212db7e1959f689f76334d7d
   languageName: node
   linkType: hard
 
@@ -2549,20 +2606,20 @@ __metadata:
   linkType: hard
 
 "vue@npm:^3.5.45":
-  version: 3.5.48
-  resolution: "vue@npm:3.5.48"
+  version: 3.5.49
+  resolution: "vue@npm:3.5.49"
   dependencies:
-    "@vue/compiler-dom": "npm:3.5.48"
-    "@vue/compiler-sfc": "npm:3.5.48"
-    "@vue/runtime-dom": "npm:3.5.48"
-    "@vue/server-renderer": "npm:3.5.48"
-    "@vue/shared": "npm:3.5.48"
+    "@vue/compiler-dom": "npm:3.5.49"
+    "@vue/compiler-sfc": "npm:3.5.49"
+    "@vue/runtime-dom": "npm:3.5.49"
+    "@vue/server-renderer": "npm:3.5.49"
+    "@vue/shared": "npm:3.5.49"
   peerDependencies:
     typescript: "*"
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10c0/017f00c165944d60b646616093f126685f20bb58b1e6ce7d444111256a04b5a0b79fe59145e7cb674cdac151689f908d48e1d81fbc4709cff5a5a884a10f3904
+  checksum: 10c0/6832c925d17f18da8ec0b688dbb180cd4d8e8084132afe8abb0742151d961794e5bb49b1117eeadb7110eb75560a26d102b70fc43d8a991b99dab664b4208f8e
   languageName: node
   linkType: hard
 
